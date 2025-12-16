@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Magical Good Night, Bhagyashre Ji</title>
+    <style>
+        /* Base Styles and Dreamy Night Sky Background */
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Poppins', sans-serif; /* A gentle, modern font */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden; 
+            position: relative;
+            /* Deep Space Background with subtle blue hue */
+            background: radial-gradient(circle at center, rgba(0, 0, 10, 1) 0%, rgba(0, 0, 30, 1) 100%);
+        }
+
+        /* --- Star/Sparkle Effects --- */
+        .stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .star {
+            position: absolute;
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 5px 2px rgba(255, 255, 255, 0.5), 0 0 10px 5px #ffffff80;
+            animation: twinkle linear infinite, star-move linear infinite; /* Two animations combined */
+        }
+
+        /* --- Card Container --- */
+        .card-container {
+            text-align: center;
+            padding: 50px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 25px;
+            box-shadow: 0 0 40px rgba(150, 200, 255, 0.4), 0 0 80px rgba(100, 150, 255, 0.2); 
+            z-index: 3; /* Increased z-index */
+            backdrop-filter: blur(8px);
+            opacity: 0; /* Initial state for fade-in */
+            /* We will remove the animation class and add 'card-fade-in' via JS after click */
+            transform: scale(0.9);
+            display: none; /* Initially hidden */
+        }
+        
+        .card-container.active {
+            display: block; /* Show when active */
+            animation: card-fade-in 1.5s ease-out 0.5s forwards;
+        }
+
+        /* --- Rainbow Styling --- */
+        .rainbow {
+            position: relative;
+            width: 350px;
+            height: 175px;
+            margin: 30px auto 20px;
+            overflow: hidden;
+            border-radius: 175px 175px 0 0;
+            transform: rotateX(15deg); 
+            transition: transform 0.5s ease;
+        }
+        .rainbow:hover {
+            transform: rotateX(0deg) scale(1.05); /* Interactive effect */
+        }
+
+        /* Individual Rainbow Arcs with Glow and Flicker Animation */
+        .arc {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            opacity: 0.9;
+            /* Breathing Glow & Subtle Flicker */
+            animation: breath-glow 3s ease-in-out infinite alternate, rainbow-flicker 4s linear infinite;
+            border-bottom: none !important; /* Ensure only top border is visible */
+        }
+
+        /* Adjusting size and position for arc layering */
+        .arc:nth-child(1) { border-top: 20px solid #ff0000; z-index: 7; } 
+        .arc:nth-child(2) { border-top: 20px solid #ff8800; z-index: 6; width: 320px; height: 160px; top: 15px; left: 15px; }
+        .arc:nth-child(3) { border-top: 20px solid #ffff00; z-index: 5; width: 290px; height: 145px; top: 30px; left: 30px; } 
+        .arc:nth-child(4) { border-top: 20px solid #00ff00; z-index: 4; width: 260px; height: 130px; top: 45px; left: 45px; } 
+        .arc:nth-child(5) { border-top: 20px solid #0000ff; z-index: 3; width: 230px; height: 115px; top: 60px; left: 60px; } 
+        .arc:nth-child(6) { border-top: 20px solid #4b0082; z-index: 2; width: 200px; height: 100px; top: 75px; left: 75px; } 
+        .arc:nth-child(7) { border-top: 20px solid #9400d3; z-index: 1; width: 170px; height: 85px; top: 90px; left: 90px; } 
+
+        /* --- Good Night Message --- */
+        .message {
+            margin-top: 30px;
+            font-size: 2.2em;
+            font-weight: 600;
+            text-shadow: 0 0 15px #ffccff, 0 0 30px #ff99ff; 
+            color: #ffccff;
+            letter-spacing: 3px;
+            animation: pulse-shine 2s infinite alternate;
+        }
+
+        /* --- Start Button Styling --- */
+        .start-button-container {
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+            transition: opacity 0.5s ease;
+        }
+
+        .heart-button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 8em; /* Large heart */
+            color: #ff007f; /* Deep pink/magenta */
+            text-shadow: 0 0 15px rgba(255, 0, 127, 0.7), 0 0 30px rgba(255, 0, 127, 0.5);
+            transition: transform 0.2s ease-out;
+            animation: heart-glow-pulse 1.5s infinite alternate;
+            padding: 20px;
+            line-height: 1;
+        }
+        
+        .heart-button:hover {
+            transform: scale(1.1);
+        }
+
+        .start-text {
+            color: #fff;
+            margin-top: 10px;
+            font-size: 1.2em;
+            text-shadow: 0 0 5px #fff;
+        }
+
+        /* --- Keyframe Animations --- */
+
+        /* 1. Card Fade-in */
+        @keyframes card-fade-in {
+            0% { opacity: 0; transform: scale(0.8) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        /* 2. Twinkle Effect */
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.5; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* 3. Star Floating Movement (subtle parallax) */
+        @keyframes star-move {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(5px, 5px); }
+            100% { transform: translate(0, 0); }
+        }
+
+        /* 4. Breathing Glow (Rainbow/Breath Effect) */
+        @keyframes breath-glow {
+            0% { filter: drop-shadow(0 0 8px currentColor); }
+            100% { filter: drop-shadow(0 0 30px currentColor); }
+        }
+
+        /* 5. Rainbow Flicker (Subtle magic) */
+        @keyframes rainbow-flicker {
+            0%, 100% { opacity: 0.9; }
+            5%, 95% { opacity: 0.95; }
+            10%, 90% { opacity: 0.85; }
+        }
+
+        /* 6. Text Pulse/Shine */
+        @keyframes pulse-shine {
+            0% { transform: scale(1); text-shadow: 0 0 10px #ffccff, 0 0 20px #ff99ff; }
+            100% { transform: scale(1.02); text-shadow: 0 0 20px #ffccff, 0 0 40px #ff99ff; }
+        }
+
+        /* 7. Heart Glow Pulse */
+        @keyframes heart-glow-pulse {
+            0% { 
+                transform: scale(1);
+                text-shadow: 0 0 10px rgba(255, 0, 127, 0.7), 0 0 20px rgba(255, 0, 127, 0.5);
+            }
+            100% { 
+                transform: scale(1.05);
+                text-shadow: 0 0 20px rgba(255, 0, 127, 0.9), 0 0 40px rgba(255, 0, 127, 0.7);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars" id="star-field"></div>
+
+    <div class="start-button-container" id="start-screen">
+        <button class="heart-button" id="heart-btn" onclick="startMagic()">❤️</button>
+        <p class="start-text">Click the heart to start the magic!</p>
+    </div>
+    
+    <div class="card-container" id="good-night-card">
+        <h1 style="font-size: 3em; color: #99ccff; text-shadow: 0 0 20px #99ccff;">Sweet Dreams, Bhagyashre Ji 🌸</h1>
+        
+        <div class="rainbow">
+            <div class="arc" style="color: #ff0000;"></div>
+            <div class="arc" style="color: #ff8800;"></div>
+            <div class="arc" style="color: #ffff00;"></div>
+            <div class="arc" style="color: #00ff00;"></div>
+            <div class="arc" style="color: #0000ff;"></div>
+            <div class="arc" style="color: #4b0082;"></div>
+            <div class="arc" style="color: #9400d3;"></div>
+        </div>
+
+        <p class="message">Good night Baby, I love you ❤️</p>
+    </div>
+
+    <audio id="music-player" loop>
+        <source src="snowman.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <script>
+        // JavaScript for creating the sparkling stars with random properties
+        const starField = document.getElementById('star-field');
+        const numStars = 150; // Increased number of stars
+
+        for (let i = 0; i < numStars; i++) {
+            let star = document.createElement('div');
+            star.className = 'star';
+            
+            // Random position
+            star.style.top = Math.random() * 100 + 'vh';
+            star.style.left = Math.random() * 100 + 'vw';
+            
+            // Random size and animation durations
+            const size = Math.random() * 3 + 1;
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.animationDuration = (Math.random() * 3 + 1) + 's, ' + (Math.random() * 10 + 5) + 's';
+            star.style.animationDelay = (Math.random() * 2) + 's, ' + (Math.random() * 5) + 's';
+            
+            starField.appendChild(star);
+        }
+
+        // Function to start the music and show the card
+        function startMagic() {
+            const musicPlayer = document.getElementById('music-player');
+            const startScreen = document.getElementById('start-screen');
+            const goodNightCard = document.getElementById('good-night-card');
+
+            // 1. Play the music
+            musicPlayer.play().catch(error => {
+                console.error("Music playback failed:", error);
+            });
+
+            // 2. Hide the start button with a fade-out effect
+            startScreen.style.opacity = '0';
+            setTimeout(() => {
+                startScreen.style.display = 'none';
+                
+                // 3. Show the card and trigger its fade-in animation
+                goodNightCard.classList.add('active');
+            }, 500); // Wait for the fade-out transition to finish
+        }
+    </script>
+</body>
+</html>
